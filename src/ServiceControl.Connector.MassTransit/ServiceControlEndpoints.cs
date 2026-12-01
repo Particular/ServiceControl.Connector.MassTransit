@@ -41,16 +41,16 @@ public static class ServiceControlEndpoints
         heartbeat.Recoverability().Delayed(settings => settings.NumberOfRetries(0));
         heartbeat.UseTransport(transportFactory.Create())
             .RouteToEndpoint(typeof(MassTransitConnectorHeartbeat), serviceControlQueue);
-        services.AddNServiceBusEndpoint(heartbeat, HeartbeatEndpointName);
+        services.AddNServiceBusEndpoint(heartbeat, heartbeat.EndpointName);
+
+        // Registered after the heartbeat endpoint so that the endpoint is started before the first heartbeat is sent
+        services.AddHostedService<Heartbeat>();
 
         var customChecks = CreateSendOnlyEndpoint(CustomChecksEndpointName);
         customChecks.UseTransport(transportFactory.Create());
         customChecks.ReportCustomChecksTo(serviceControlQueue);
         customChecks.AddCustomCheck<PoisonQueueLengthCustomCheck>();
-        services.AddNServiceBusEndpoint(customChecks, CustomChecksEndpointName);
-
-        // Registered after the endpoints so that the heartbeat endpoint is started before the first heartbeat is sent
-        services.AddHostedService<Heartbeat>();
+        services.AddNServiceBusEndpoint(customChecks, customChecks.EndpointName);
     }
 
     static EndpointConfiguration CreateSendOnlyEndpoint(string endpointName)
