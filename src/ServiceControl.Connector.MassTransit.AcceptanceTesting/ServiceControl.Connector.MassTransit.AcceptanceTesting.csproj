@@ -5,7 +5,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MassTransit" Version="8.5.12" />
+    <PackageReference Include="MassTransit" Version="8.5.13" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
     <PackageReference Include="NServiceBus.AcceptanceTesting" Version="10.2.11" />
   </ItemGroup>
