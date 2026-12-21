@@ -43,6 +43,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServiceControl.Connector.Ma
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServiceControl.Connector.MassTransit.AcceptanceTests.RabbitMQ.Classic", "ServiceControl.Connector.MassTransit.AcceptanceTests.RabbitMQ.Classic\ServiceControl.Connector.MassTransit.AcceptanceTests.RabbitMQ.Classic.csproj", "{00F20BD2-3EB9-4D8F-9B76-EE335F5B9F93}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServiceControl.Connector.MassTransit.AcceptanceTests.RabbitMQ.MassTransit9", "ServiceControl.Connector.MassTransit.AcceptanceTests.RabbitMQ.MassTransit9\ServiceControl.Connector.MassTransit.AcceptanceTests.RabbitMQ.MassTransit9.csproj", "{DBD9CC5E-A87B-4DAE-B439-EFCC204FFB3B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -101,6 +103,10 @@ Global
 		{00F20BD2-3EB9-4D8F-9B76-EE335F5B9F93}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{00F20BD2-3EB9-4D8F-9B76-EE335F5B9F93}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{00F20BD2-3EB9-4D8F-9B76-EE335F5B9F93}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DBD9CC5E-A87B-4DAE-B439-EFCC204FFB3B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DBD9CC5E-A87B-4DAE-B439-EFCC204FFB3B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DBD9CC5E-A87B-4DAE-B439-EFCC204FFB3B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DBD9CC5E-A87B-4DAE-B439-EFCC204FFB3B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -117,6 +123,7 @@ Global
 		{D1335BCA-C2A5-415D-8877-61FA146391AC} = {F5A3D35F-95A6-41F6-857F-866CA96E06FD}
 		{B76A74EB-2FA7-4052-8CB9-96AAFDAD5AC9} = {F5A3D35F-95A6-41F6-857F-866CA96E06FD}
 		{00F20BD2-3EB9-4D8F-9B76-EE335F5B9F93} = {F5A3D35F-95A6-41F6-857F-866CA96E06FD}
+		{DBD9CC5E-A87B-4DAE-B439-EFCC204FFB3B} = {F5A3D35F-95A6-41F6-857F-866CA96E06FD}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {2E5F2F88-CFD8-439C-98E9-52803B9F4641}
