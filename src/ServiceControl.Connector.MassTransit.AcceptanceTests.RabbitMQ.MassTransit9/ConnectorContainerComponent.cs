@@ -20,6 +20,11 @@ public class ConnectorContainerComponent(string name, string errorQueue, string 
         {
             queuesFile = Path.GetTempFileName();
             File.WriteAllLines(queuesFile, queueNamesToMonitor);
+            if (!OperatingSystem.IsWindows())
+            {
+                // Temp files are only readable by their owner, and the connector runs as a different, non-root user in the container
+                File.SetUnixFileMode(queuesFile, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.GroupRead | UnixFileMode.OtherRead);
+            }
 
             // MassTransit creates its error queues on the first failure. The connector only looks for new queues every
             // minute, so start it once the queues exist instead of slowing the tests down. The other components start after
