@@ -1,4 +1,5 @@
 ﻿[assembly: RabbitMQTest]
+[assembly: ConnectorImageTest]
 
 public partial class TestSuiteConfiguration
 {

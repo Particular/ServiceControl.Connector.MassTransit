@@ -17,7 +17,6 @@
   <ItemGroup>
     <InternalsVisibleTo Include="ServiceControl.Connector.MassTransit.AcceptanceTests.RabbitMQ" />
     <InternalsVisibleTo Include="ServiceControl.Connector.MassTransit.AcceptanceTests.RabbitMQ.Classic" />
-    <InternalsVisibleTo Include="ServiceControl.Connector.MassTransit.AcceptanceTests.RabbitMQ.MassTransit9" />
   </ItemGroup>
 
 </Project>
