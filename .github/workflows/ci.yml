@@ -36,6 +36,11 @@ jobs:
         uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: 10.0.x
+      - name: Build connector image
+        if: matrix.transport == 'RabbitMQ'
+        run: |
+          docker build --tag servicecontrol-masstransit-connector:ci --file src/ServiceControl.Connector.MassTransit.Host/Dockerfile .
+          echo "ConnectorImage=servicecontrol-masstransit-connector:ci" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf-8 -Append
       - name: Build
         run: dotnet build src --configuration Release
       - name: Azure login

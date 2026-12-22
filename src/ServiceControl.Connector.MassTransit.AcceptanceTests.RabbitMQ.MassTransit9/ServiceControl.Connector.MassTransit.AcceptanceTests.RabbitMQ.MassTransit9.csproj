@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- The connector runs from its container image, so this project must not reference the connector projects: they would bring MassTransit into the same process as the MassTransit 9 endpoints -->
+  <ItemGroup>
+    <ProjectReference Include="..\ServiceControl.Connector.MassTransit.AcceptanceTesting\ServiceControl.Connector.MassTransit.AcceptanceTesting.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GitHubActionsTestLogger" Version="3.0.6" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="NUnit" Version="4.6.1" />
+    <PackageReference Include="NUnit.Analyzers" Version="4.16.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MassTransit.RabbitMQ" Version="9.3.1" />
+    <PackageReference Include="NServiceBus.RabbitMQ" Version="11.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ServiceControl.Connector.MassTransit.AcceptanceTests\Shared\Retry.cs" LinkBase="Shared" />
+    <Compile Include="..\ServiceControl.Connector.MassTransit.AcceptanceTests\Shared\Support\**\*.cs" Exclude="..\ServiceControl.Connector.MassTransit.AcceptanceTests\Shared\Support\ConnectorComponent*.cs" LinkBase="Shared\Support" />
+    <Compile Include="..\ServiceControl.Connector.MassTransit.AcceptanceTests.RabbitMQ\RabbitMQRetryMessageVerification.cs" LinkBase="RabbitMQ" />
+    <Compile Include="..\ServiceControl.Connector.MassTransit.AcceptanceTests.RabbitMQ\RetryTests.cs" LinkBase="RabbitMQ" />
+  </ItemGroup>
+
+</Project>
