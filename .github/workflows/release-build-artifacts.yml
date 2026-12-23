@@ -91,4 +91,4 @@ jobs:
           tags: ghcr.io/particular/servicecontrol-masstransit-connector:${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || env.MinVerVersion }}
       - name: Attach artifacts to release
         if: ${{ github.event_name == 'push' && github.ref_type == 'tag' }}
-        uses: Particular/deployment-workflows/.github/actions/create-draft-release-with-assets@v1.0.0
+        uses: Particular/deployment-workflows/.github/actions/create-draft-release-with-assets@v1.0.1
