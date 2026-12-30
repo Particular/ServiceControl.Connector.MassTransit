@@ -1,0 +1,18 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  packageRules: [
+    {
+      description: "Keep MassTransit on v8 until the MassTransit v9 decision is made",
+      matchDatasources: ["nuget"],
+      matchPackageNames: ["MassTransit", "MassTransit.*"],
+      allowedVersions: "<9.0.0"
+    },
+    {
+      description: "The MassTransit 9 acceptance tests run endpoints on MassTransit v9",
+      matchDatasources: ["nuget"],
+      matchFileNames: ["**/*.AcceptanceTests.RabbitMQ.MassTransit9.csproj"],
+      matchPackageNames: ["MassTransit", "MassTransit.*"],
+      allowedVersions: ">=9.0.0"
+    }
+  ]
+}
